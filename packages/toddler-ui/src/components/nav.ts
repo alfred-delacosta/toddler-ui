@@ -112,8 +112,10 @@ export class TuiDrawer extends LitElement {
       aside {
         width: min(360px, 92vw);
         height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         background: var(--tui-cream, #fff8e8);
-        padding: 20px;
+        padding: 20px 20px calc(20px + var(--tui-safe-bottom, 0px));
         box-shadow: var(--tui-shadow);
       }
     `,
