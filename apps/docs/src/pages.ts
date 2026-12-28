@@ -1,6 +1,112 @@
+import { escapeHtml } from "./guides";
+
 const year = new Date().getFullYear();
 
-const nav = `
+function example(snippet: string): string {
+  return `${snippet}<pre><code>${escapeHtml(snippet)}</code></pre>`;
+}
+
+function code(snippet: string): string {
+  return `<pre><code>${escapeHtml(snippet)}</code></pre>`;
+}
+
+const basicGrid = `<tui-grid>
+  <tui-card color="yellow"><h3>One</h3></tui-card>
+  <tui-card color="sky"><h3>Two</h3></tui-card>
+  <tui-card color="pink"><h3>Three</h3></tui-card>
+  <tui-card color="lime"><h3>Four</h3></tui-card>
+  <tui-card color="orange"><h3>Five</h3></tui-card>
+  <tui-card color="purple"><h3>Six</h3></tui-card>
+</tui-grid>`;
+
+const fullWidthGrid = `<tui-grid>
+  <tui-card color="teal" style="grid-column: 1 / -1"><h3>Full width banner</h3></tui-card>
+  <tui-card color="yellow"><h3>One</h3></tui-card>
+  <tui-card color="sky"><h3>Two</h3></tui-card>
+  <tui-card color="pink"><h3>Three</h3></tui-card>
+</tui-grid>`;
+
+const sidebarCss = `.grid-main,
+.grid-side {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 840px) {
+  .grid-main { grid-column: span 8; }
+  .grid-side { grid-column: span 4; }
+}`;
+
+const sidebarGrid = `<tui-grid>
+  <tui-card class="grid-main" color="sky"><h3>Main content</h3><p>8 of 12 columns on desktop.</p></tui-card>
+  <tui-card class="grid-side" color="yellow"><h3>Sidebar</h3><p>4 of 12 columns on desktop.</p></tui-card>
+</tui-grid>`;
+
+const gapGrid = `<tui-grid style="--tui-gap: 32px">
+  <tui-card color="red"><h3>Roomy</h3></tui-card>
+  <tui-card color="green"><h3>Spaced</h3></tui-card>
+  <tui-card color="blue"><h3>Out</h3></tui-card>
+</tui-grid>`;
+
+const cssOnlyGrid = `<div class="tui-grid">
+  <div style="grid-column: span 2">Spans 2 columns</div>
+  <div style="grid-column: span 2">Spans 2 columns</div>
+</div>`;
+
+type NavLink = { path: string; label: string; icon: string; color: string };
+
+const learnLinks: NavLink[] = [
+  { path: "/", label: "Home", icon: "home", color: "sky" },
+  { path: "/components", label: "Components", icon: "star", color: "yellow" },
+  { path: "/grid", label: "Grid", icon: "calendar", color: "teal" },
+  { path: "/install", label: "Install", icon: "settings", color: "lime" },
+];
+
+const exampleLinks: NavLink[] = [
+  { path: "/examples/portfolio", label: "Portfolio", icon: "user", color: "pink" },
+  { path: "/examples/weather", label: "Weather", icon: "cloud", color: "sky" },
+  { path: "/examples/concerts", label: "Concerts", icon: "music", color: "purple" },
+  { path: "/examples/landing", label: "Landing", icon: "play", color: "orange" },
+  { path: "/examples/tasks", label: "Tasks", icon: "check", color: "green" },
+  { path: "/examples/shop", label: "Shop", icon: "cart", color: "red" },
+];
+
+function isCurrent(link: NavLink, path: string): boolean {
+  if (link.path === "/") return path === "/";
+  return path === link.path || path.startsWith(`${link.path}/`);
+}
+
+function navLinks(links: NavLink[], path: string): string {
+  return links
+    .map(
+      (link) =>
+        `<tui-button href="#${link.path}" icon="${link.icon}" color="${link.color}" block${isCurrent(link, path) ? " current" : ""}>${link.label}</tui-button>`,
+    )
+    .join("");
+}
+
+function drawer(path: string): string {
+  return `
+  <tui-drawer>
+    <tui-stack>
+      <div class="drawer-head">
+        <tui-text variant="heading">Menu</tui-text>
+        <tui-button id="drawer-close" icon="close" icon-only label="Close menu" color="white"></tui-button>
+      </div>
+      <nav aria-label="Main menu">
+        <tui-stack>
+          <h2 class="drawer-label">Learn</h2>
+          ${navLinks(learnLinks, path)}
+          <tui-divider></tui-divider>
+          <h2 class="drawer-label">Examples</h2>
+          ${navLinks(exampleLinks, path)}
+        </tui-stack>
+      </nav>
+    </tui-stack>
+  </tui-drawer>
+`;
+}
+
+const header = `
   <tui-header>
     <tui-container>
       <tui-app-bar heading="Toddler UI">
@@ -12,19 +118,6 @@ const nav = `
       </tui-app-bar>
     </tui-container>
   </tui-header>
-  <tui-drawer>
-    <tui-stack>
-      <a href="#/">Home</a>
-      <a href="#/components">Components</a>
-      <a href="#/install">Install</a>
-      <a href="#/examples/portfolio">Portfolio</a>
-      <a href="#/examples/weather">Weather</a>
-      <a href="#/examples/concerts">Concerts</a>
-      <a href="#/examples/landing">Landing</a>
-      <a href="#/examples/tasks">Tasks</a>
-      <a href="#/examples/shop">Shop</a>
-    </tui-stack>
-  </tui-drawer>
 `;
 
 const bottom = `
@@ -36,10 +129,11 @@ const bottom = `
   </tui-bottom-nav>
 `;
 
-function shell(title: string, body: string): string {
+function shell(path: string, title: string, body: string): string {
   return `
     <tui-page>
-      ${nav}
+      ${header}
+      ${drawer(path)}
       <tui-main>
         <tui-container>
           <tui-text variant="title">${title}</tui-text>
@@ -52,9 +146,10 @@ function shell(title: string, body: string): string {
   `;
 }
 
-const pages: Record<string, () => string> = {
-  "/": () =>
+const pages: Record<string, (path: string) => string> = {
+  "/": (path) =>
     shell(
+      path,
       "Toddler UI",
       `
       <tui-stack>
@@ -70,8 +165,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/components": () =>
+  "/components": (path) =>
     shell(
+      path,
       "Kitchen sink",
       `
       <tui-stack>
@@ -96,7 +192,7 @@ const pages: Record<string, () => string> = {
           <tui-switch label="Sounds stay optional"></tui-switch>
           <tui-slider label="Volume" value="40"></tui-slider>
         </tui-card>
-        <tui-alert>Everything here is a real custom element.</tui-alert>
+        <tui-alert>Everything here is a real custom element. Laying out a page? See the <a href="#/grid">grid guide</a>.</tui-alert>
         <tui-progress value="64"></tui-progress>
         <tui-accordion heading="More controls">
           <tui-radio name="pick" label="Apple" value="apple"></tui-radio>
@@ -109,8 +205,46 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/install": () =>
+  "/grid": (path) =>
     shell(
+      path,
+      "Grid",
+      `
+      <tui-stack>
+        <p><code>tui-grid</code> lays out its children in responsive columns. Drop items inside it and they wrap into rows on their own.</p>
+        <tui-list>
+          <tui-list-item>Phones: 4 columns, each item spans 2, so 2 items per row.</tui-list-item>
+          <tui-list-item>Tablets (600px and up): 8 columns, each item spans 2, so 4 items per row.</tui-list-item>
+          <tui-list-item>Desktop (840px and up): 12 columns, each item spans 4, so 3 items per row.</tui-list-item>
+        </tui-list>
+
+        <h2>Basic grid</h2>
+        <p>Resize the window to watch the cards reflow.</p>
+        ${example(basicGrid)}
+
+        <h2>Full-width items</h2>
+        <p>Set <code>grid-column: 1 / -1</code> on a child to stretch it across every column at every screen size.</p>
+        ${example(fullWidthGrid)}
+
+        <h2>Custom widths per screen size</h2>
+        <p>Your own CSS beats the default spans. The column count changes by screen size, so set spans inside media queries. A span wider than the current column count adds extra columns and breaks the layout on small screens.</p>
+        <style>${sidebarCss}</style>
+        ${code(sidebarCss)}
+        ${example(sidebarGrid)}
+
+        <h2>Spacing</h2>
+        <p>The gap comes from <code>--tui-gap</code> (12px by default, 16px in toddler mode). Override it on one grid or on <code>:root</code>.</p>
+        ${example(gapGrid)}
+
+        <h2>CSS-only grid</h2>
+        <p>Not using the components? The stylesheet ships a <code>.tui-grid</code> class with the same 4, 8, and 12 columns. It has no default spans, so each child fills one column until you give it a span.</p>
+        ${code(cssOnlyGrid)}
+      </tui-stack>
+    `,
+    ),
+  "/install": (path) =>
+    shell(
+      path,
       "Install",
       `
       <tui-stack>
@@ -129,8 +263,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/examples/portfolio": () =>
+  "/examples/portfolio": (path) =>
     shell(
+      path,
       "Sunny Portfolio",
       `
       <tui-grid>
@@ -140,8 +275,9 @@ const pages: Record<string, () => string> = {
       </tui-grid>
     `,
     ),
-  "/examples/weather": () =>
+  "/examples/weather": (path) =>
     shell(
+      path,
       "Weather",
       `
       <form id="weather-form">
@@ -153,8 +289,9 @@ const pages: Record<string, () => string> = {
       </form>
     `,
     ),
-  "/examples/concerts": () =>
+  "/examples/concerts": (path) =>
     shell(
+      path,
       "Concerts",
       `
       <tui-stack>
@@ -164,8 +301,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/examples/landing": () =>
+  "/examples/landing": (path) =>
     shell(
+      path,
       "Playroom Apps",
       `
       <tui-stack>
@@ -174,8 +312,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/examples/tasks": () =>
+  "/examples/tasks": (path) =>
     shell(
+      path,
       "Tasks",
       `
       <form id="task-form">
@@ -189,8 +328,9 @@ const pages: Record<string, () => string> = {
       </form>
     `,
     ),
-  "/examples/shop": () =>
+  "/examples/shop": (path) =>
     shell(
+      path,
       "Toy Shop",
       `
       <tui-grid>
@@ -205,7 +345,7 @@ const pages: Record<string, () => string> = {
 export function renderRoute(path: string): string {
   if (path.startsWith("/install/") || path === "/install/all") {
     const slug = path.replace("/install/", "") || "all";
-    return shell("Install guide", `<div id="guide" data-guide="${slug}"><tui-spinner></tui-spinner></div>`);
+    return shell(path, "Install guide", `<div id="guide" data-guide="${slug}"><tui-spinner></tui-spinner></div>`);
   }
-  return (pages[path] ?? pages["/"])();
+  return path in pages ? pages[path](path) : pages["/"]("/");
 }

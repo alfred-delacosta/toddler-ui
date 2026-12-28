@@ -4,6 +4,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Toddler UI</title>
+    <style>
+      pre {
+        min-width: 0;
+        margin: 0;
+        padding: 16px;
+        overflow-x: auto;
+        background: var(--tui-cream);
+        color: var(--tui-ink);
+        border: 4px solid var(--tui-ink);
+        border-radius: var(--tui-radius-sm);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .drawer-label {
+        margin: 8px 0 0;
+        font-family: var(--tui-font);
+        font-size: var(--tui-text-sm);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tui-muted);
+      }
+    </style>
   </head>
   <body>
     <a class="tui-skip" href="#main">Skip to main content</a>

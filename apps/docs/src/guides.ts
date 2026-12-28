@@ -4,7 +4,7 @@ const modules = import.meta.glob("../../../docs/install/*.md", {
   eager: true,
 }) as Record<string, string>;
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 

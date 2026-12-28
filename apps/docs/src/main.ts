@@ -39,11 +39,19 @@ function bindChrome(): void {
     const drawer = document.querySelector("tui-drawer") as HTMLElement & { open: boolean };
     if (drawer) drawer.open = true;
   });
-  document.querySelector("tui-drawer")?.addEventListener("click", (event) => {
-    if (event.target === event.currentTarget) {
-      (event.currentTarget as HTMLElement & { open: boolean }).open = false;
+  const drawer = document.querySelector("tui-drawer") as (HTMLElement & { open: boolean }) | null;
+  drawer?.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    if (target === drawer || target.closest("#drawer-close, tui-button[href]")) {
+      drawer.open = false;
     }
   });
+  document.addEventListener("keydown", closeDrawerOnEscape);
+}
+
+function closeDrawerOnEscape(event: KeyboardEvent): void {
+  const drawer = document.querySelector("tui-drawer") as (HTMLElement & { open: boolean }) | null;
+  if (event.key === "Escape" && drawer?.open) drawer.open = false;
 }
 
 function bindPage(): void {
