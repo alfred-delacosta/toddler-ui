@@ -1,4 +1,56 @@
+import { escapeHtml } from "./guides";
+
 const year = new Date().getFullYear();
+
+function example(snippet: string): string {
+  return `${snippet}<pre><code>${escapeHtml(snippet)}</code></pre>`;
+}
+
+function code(snippet: string): string {
+  return `<pre><code>${escapeHtml(snippet)}</code></pre>`;
+}
+
+const basicGrid = `<tui-grid>
+  <tui-card color="yellow"><h3>One</h3></tui-card>
+  <tui-card color="sky"><h3>Two</h3></tui-card>
+  <tui-card color="pink"><h3>Three</h3></tui-card>
+  <tui-card color="lime"><h3>Four</h3></tui-card>
+  <tui-card color="orange"><h3>Five</h3></tui-card>
+  <tui-card color="purple"><h3>Six</h3></tui-card>
+</tui-grid>`;
+
+const fullWidthGrid = `<tui-grid>
+  <tui-card color="teal" style="grid-column: 1 / -1"><h3>Full width banner</h3></tui-card>
+  <tui-card color="yellow"><h3>One</h3></tui-card>
+  <tui-card color="sky"><h3>Two</h3></tui-card>
+  <tui-card color="pink"><h3>Three</h3></tui-card>
+</tui-grid>`;
+
+const sidebarCss = `.grid-main,
+.grid-side {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 840px) {
+  .grid-main { grid-column: span 8; }
+  .grid-side { grid-column: span 4; }
+}`;
+
+const sidebarGrid = `<tui-grid>
+  <tui-card class="grid-main" color="sky"><h3>Main content</h3><p>8 of 12 columns on desktop.</p></tui-card>
+  <tui-card class="grid-side" color="yellow"><h3>Sidebar</h3><p>4 of 12 columns on desktop.</p></tui-card>
+</tui-grid>`;
+
+const gapGrid = `<tui-grid style="--tui-gap: 32px">
+  <tui-card color="red"><h3>Roomy</h3></tui-card>
+  <tui-card color="green"><h3>Spaced</h3></tui-card>
+  <tui-card color="blue"><h3>Out</h3></tui-card>
+</tui-grid>`;
+
+const cssOnlyGrid = `<div class="tui-grid">
+  <div style="grid-column: span 2">Spans 2 columns</div>
+  <div style="grid-column: span 2">Spans 2 columns</div>
+</div>`;
 
 const nav = `
   <tui-header>
@@ -16,6 +68,7 @@ const nav = `
     <tui-stack>
       <a href="#/">Home</a>
       <a href="#/components">Components</a>
+      <a href="#/grid">Grid</a>
       <a href="#/install">Install</a>
       <a href="#/examples/portfolio">Portfolio</a>
       <a href="#/examples/weather">Weather</a>
@@ -96,7 +149,7 @@ const pages: Record<string, () => string> = {
           <tui-switch label="Sounds stay optional"></tui-switch>
           <tui-slider label="Volume" value="40"></tui-slider>
         </tui-card>
-        <tui-alert>Everything here is a real custom element.</tui-alert>
+        <tui-alert>Everything here is a real custom element. Laying out a page? See the <a href="#/grid">grid guide</a>.</tui-alert>
         <tui-progress value="64"></tui-progress>
         <tui-accordion heading="More controls">
           <tui-radio name="pick" label="Apple" value="apple"></tui-radio>
@@ -106,6 +159,42 @@ const pages: Record<string, () => string> = {
           <p>Big targets, simple words.</p>
           <tui-button color="lime" icon="check">Done</tui-button>
         </tui-dialog>
+      </tui-stack>
+    `,
+    ),
+  "/grid": () =>
+    shell(
+      "Grid",
+      `
+      <tui-stack>
+        <p><code>tui-grid</code> lays out its children in responsive columns. Drop items inside it and they wrap into rows on their own.</p>
+        <tui-list>
+          <tui-list-item>Phones: 4 columns, each item spans 2, so 2 items per row.</tui-list-item>
+          <tui-list-item>Tablets (600px and up): 8 columns, each item spans 2, so 4 items per row.</tui-list-item>
+          <tui-list-item>Desktop (840px and up): 12 columns, each item spans 4, so 3 items per row.</tui-list-item>
+        </tui-list>
+
+        <h2>Basic grid</h2>
+        <p>Resize the window to watch the cards reflow.</p>
+        ${example(basicGrid)}
+
+        <h2>Full-width items</h2>
+        <p>Set <code>grid-column: 1 / -1</code> on a child to stretch it across every column at every screen size.</p>
+        ${example(fullWidthGrid)}
+
+        <h2>Custom widths per screen size</h2>
+        <p>Your own CSS beats the default spans. The column count changes by screen size, so set spans inside media queries. A span wider than the current column count adds extra columns and breaks the layout on small screens.</p>
+        <style>${sidebarCss}</style>
+        ${code(sidebarCss)}
+        ${example(sidebarGrid)}
+
+        <h2>Spacing</h2>
+        <p>The gap comes from <code>--tui-gap</code> (12px by default, 16px in toddler mode). Override it on one grid or on <code>:root</code>.</p>
+        ${example(gapGrid)}
+
+        <h2>CSS-only grid</h2>
+        <p>Not using the components? The stylesheet ships a <code>.tui-grid</code> class with the same 4, 8, and 12 columns. It has no default spans, so each child fills one column until you give it a span.</p>
+        ${code(cssOnlyGrid)}
       </tui-stack>
     `,
     ),
