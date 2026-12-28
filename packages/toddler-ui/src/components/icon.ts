@@ -16,7 +16,12 @@ export class TuiIcon extends LitElement {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        line-height: 0;
+        line-height: 1;
+        font-size: 1.6rem;
+      }
+      .tui-emoji {
+        font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+        line-height: 1;
       }
     `,
   ];

@@ -60,11 +60,11 @@ const pages: Record<string, () => string> = {
       <tui-stack>
         <p>Chunky buttons, big type, and bright toy colors for web apps that should feel easy to tap.</p>
         <tui-grid>
-          <tui-tile href="#/components" color="yellow" label="Components"><span slot="picture">★</span></tui-tile>
-          <tui-tile href="#/install" color="lime" label="Install"><span slot="picture">⬇</span></tui-tile>
-          <tui-tile href="#/examples/portfolio" color="pink" label="Portfolio"><span slot="picture">☺</span></tui-tile>
-          <tui-tile href="#/examples/weather" color="sky" label="Weather"><span slot="picture">☀</span></tui-tile>
-          <tui-tile href="#/examples/concerts" color="purple" label="Concerts"><span slot="picture">♪</span></tui-tile>
+          <tui-tile href="#/components" color="yellow" label="Components"><span slot="picture">⭐</span></tui-tile>
+          <tui-tile href="#/install" color="lime" label="Install"><span slot="picture">⬇️</span></tui-tile>
+          <tui-tile href="#/examples/portfolio" color="pink" label="Portfolio"><span slot="picture">😊</span></tui-tile>
+          <tui-tile href="#/examples/weather" color="sky" label="Weather"><span slot="picture">☀️</span></tui-tile>
+          <tui-tile href="#/examples/concerts" color="purple" label="Concerts"><span slot="picture">🎵</span></tui-tile>
           <tui-tile href="#/examples/shop" color="orange" label="Shop"><span slot="picture">🛒</span></tui-tile>
         </tui-grid>
       </tui-stack>
@@ -80,7 +80,15 @@ const pages: Record<string, () => string> = {
           <tui-button color="yellow" icon="cancel">Cancel</tui-button>
           <tui-button color="red" icon="delete">Delete</tui-button>
           <tui-button color="lime" icon="search">Search</tui-button>
+          <tui-button color="pink" icon="heart">Love</tui-button>
+          <tui-button color="orange" icon="warning">Warn</tui-button>
+          <tui-button color="green" icon="check">Go</tui-button>
+          <tui-button color="teal" icon="info">Info</tui-button>
+          <tui-button color="blue" icon="home">Home</tui-button>
+          <tui-button color="cream" icon="edit">Edit</tui-button>
+          <tui-button color="white" icon="settings">Settings</tui-button>
           <tui-button id="open-dialog" color="purple">Open dialog</tui-button>
+          <tui-button color="sky" icon="save" disabled>Disabled</tui-button>
         </tui-cluster>
         <tui-card color="pink">
           <tui-text-field id="demo-name" label="Name" name="demo-name" placeholder="Type here"></tui-text-field>

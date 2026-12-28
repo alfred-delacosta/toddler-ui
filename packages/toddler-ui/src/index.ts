@@ -17,7 +17,7 @@ export * from "./components/form";
 export * from "./components/card";
 export * from "./components/button";
 
-export { iconSvg, ICON_NAMES } from "./icons";
+export { iconSvg, iconEmoji, ICON_NAMES } from "./icons";
 export type { IconName } from "./icons";
 export { TuiButton } from "./components/button";
 export { TuiIcon } from "./components/icon";
