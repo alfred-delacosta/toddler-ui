@@ -1,0 +1,14 @@
+<template>
+  <tui-page>
+    <tui-main>
+      <tui-container>
+        <h1>Vue sample</h1>
+        <tui-stack>
+          <tui-button color="sky" icon="save">Save</tui-button>
+          <tui-text-field label="Name" name="name"></tui-text-field>
+        </tui-stack>
+      </tui-container>
+    </tui-main>
+    <tui-footer></tui-footer>
+  </tui-page>
+</template>
