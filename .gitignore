@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+apps/docs/dist/
+packages/toddler-ui/dist/
+samples/**/dist/
+samples/**/.next/
+samples/**/AGENTS.md

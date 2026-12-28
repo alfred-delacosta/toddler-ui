@@ -1,0 +1,19 @@
+{
+  "name": "toddler-ui-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Toddler UI: a chunky, toy-like Web Components library.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/toddler-ui",
+    "apps/docs"
+  ],
+  "scripts": {
+    "dev": "npm run build -w toddler-ui && npm run dev -w docs",
+    "build": "npm run build -w toddler-ui && npm run build -w docs",
+    "build:lib": "npm run build -w toddler-ui",
+    "preview": "npm run preview -w docs",
+    "test": "npm run test -w toddler-ui",
+    "typecheck": "npm run typecheck -w toddler-ui && npm run typecheck -w docs"
+  }
+}
