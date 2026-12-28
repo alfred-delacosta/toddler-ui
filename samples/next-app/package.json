@@ -1,0 +1,14 @@
+{
+  "name": "next-app-sample",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 5175",
+    "build": "next build"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "toddler-ui": "file:../../packages/toddler-ui"
+  }
+}
