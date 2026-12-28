@@ -181,7 +181,7 @@ export class TuiHeader extends LitElement {
         z-index: 20;
         padding: calc(10px + var(--tui-safe-top, 0px)) 12px 10px;
         background: rgba(255, 255, 255, 0.92);
-        border-bottom: 6px solid var(--tui-sky, #0288d1);
+        border-bottom: 6px solid var(--tui-sky, #0277bd);
       }
     `,
   ];

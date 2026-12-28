@@ -22,6 +22,11 @@ const fieldStyles = css`
     background: white;
     color: var(--tui-ink, #1b1b2f);
   }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--tui-muted, #3d4a66);
+    opacity: 1;
+  }
   textarea {
     min-height: 140px;
     resize: vertical;
@@ -271,7 +276,7 @@ export class TuiSwitch extends LitElement {
         width: 84px;
         height: 48px;
         border-radius: 999px;
-        border: 4px solid white;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         background: var(--tui-muted, #3d4a66);
         position: relative;
         cursor: pointer;
@@ -349,6 +354,7 @@ export class TuiSlider extends LitElement {
         min=${this.min}
         max=${this.max}
         .value=${String(this.value)}
+        style="accent-color: var(--tui-sky, #0277bd); width: 100%; min-height: 44px;"
         @input=${(event: Event) => {
           this.value = Number((event.target as HTMLInputElement).value);
           this.dispatchEvent(new CustomEvent("tui-input", { detail: this.value, bubbles: true, composed: true }));

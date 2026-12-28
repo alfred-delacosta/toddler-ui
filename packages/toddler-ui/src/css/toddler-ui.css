@@ -2,12 +2,12 @@
 [data-tui-theme="toy"] {
   --tui-red: #d32f2f;
   --tui-pink: #c2185b;
-  --tui-orange: #ef6c00;
+  --tui-orange: #c2410c;
   --tui-yellow: #f9a825;
   --tui-lime: #7cb342;
   --tui-green: #2e7d32;
   --tui-teal: #00796b;
-  --tui-sky: #0288d1;
+  --tui-sky: #0277bd;
   --tui-blue: #1565c0;
   --tui-purple: #7b1fa2;
   --tui-navy: #1a237e;
@@ -21,7 +21,7 @@
   --tui-border: #1a237e;
   --tui-focus: #0d47a1;
   --tui-success: #2e7d32;
-  --tui-warning: #ef6c00;
+  --tui-warning: #c2410c;
   --tui-error: #c62828;
   --tui-on-bright: #1b1b2f;
   --tui-on-deep: #ffffff;
@@ -75,6 +75,18 @@
   --tui-muted: #000000;
   --tui-border: #000000;
   --tui-focus: #000000;
+  --tui-on-bright: #000000;
+  --tui-on-deep: #ffffff;
+  --tui-red: #b71c1c;
+  --tui-pink: #880e4f;
+  --tui-orange: #bf360c;
+  --tui-yellow: #f9a825;
+  --tui-lime: #7cb342;
+  --tui-green: #1b5e20;
+  --tui-teal: #004d40;
+  --tui-sky: #01579b;
+  --tui-blue: #0d47a1;
+  --tui-purple: #4a148c;
   --tui-shadow: 0 8px 0 #000000;
   --tui-shadow-press: 0 2px 0 #000000;
 }
@@ -108,6 +120,11 @@ body {
   line-height: 1.5;
 }
 
+html[data-tui-contrast="high"],
+html[data-tui-contrast="high"] body {
+  background: #ffffff;
+}
+
 body {
   padding:
     var(--tui-safe-top)
@@ -130,6 +147,12 @@ a {
 :focus-visible {
   outline: 4px solid var(--tui-focus);
   outline-offset: 3px;
+}
+
+.tui-emoji {
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-style: normal;
+  line-height: 1;
 }
 
 .tui-skip {

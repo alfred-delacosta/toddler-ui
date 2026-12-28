@@ -26,7 +26,7 @@ export class TuiListItem extends LitElement {
       }
       li {
         background: white;
-        border: 4px solid white;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         border-radius: 22px;
         padding: 14px 16px;
         box-shadow: var(--tui-shadow);
@@ -52,7 +52,7 @@ export class TuiTable extends LitElement {
         overflow: auto;
         background: white;
         border-radius: 24px;
-        border: 4px solid white;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         box-shadow: var(--tui-shadow);
       }
       ::slotted(table) {
@@ -119,7 +119,7 @@ export class TuiAccordion extends LitElement {
         display: block;
         background: white;
         border-radius: 24px;
-        border: 4px solid white;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         box-shadow: var(--tui-shadow);
         overflow: hidden;
       }
@@ -128,6 +128,7 @@ export class TuiAccordion extends LitElement {
         min-height: var(--tui-control, 60px);
         border: 0;
         background: var(--tui-yellow);
+        color: var(--tui-ink, #1b1b2f);
         font: 800 var(--tui-text, 1.2rem) var(--tui-font);
         text-align: left;
         padding: 12px 16px;
@@ -170,6 +171,17 @@ export class TuiCarousel extends LitElement {
       .row {
         display: flex;
         gap: 8px;
+      }
+      button {
+        min-height: var(--tui-control, 60px);
+        min-width: var(--tui-control, 60px);
+        padding: 10px 18px;
+        border-radius: 22px;
+        border: 4px solid var(--tui-ink, #1b1b2f);
+        background: var(--tui-sky);
+        color: white;
+        font: 800 var(--tui-text, 1.2rem) var(--tui-font);
+        cursor: pointer;
       }
     `,
   ];

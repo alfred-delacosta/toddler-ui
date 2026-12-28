@@ -9,7 +9,7 @@ export class TuiCard extends LitElement {
       :host {
         display: block;
         background: var(--tui-surface, #fff);
-        border: 5px solid white;
+        border: 5px solid var(--tui-ink, #1b1b2f);
         border-radius: var(--tui-radius-lg, 36px);
         box-shadow: var(--tui-shadow, 0 8px 0 rgba(26, 35, 126, 0.28));
         overflow: hidden;
@@ -51,7 +51,7 @@ export class TuiTile extends LitElement {
       button {
         width: 100%;
         min-height: 132px;
-        border: 5px solid white;
+        border: 5px solid var(--tui-ink, #1b1b2f);
         border-radius: 28px;
         background: var(--bg);
         color: var(--fg);
@@ -109,7 +109,7 @@ export class TuiBadge extends LitElement {
         background: var(--bg, var(--tui-pink));
         color: var(--fg, white);
         font-weight: 800;
-        border: 3px solid white;
+        border: 3px solid var(--tui-ink, #1b1b2f);
       }
     `,
   ];
@@ -145,7 +145,8 @@ export class TuiAvatar extends LitElement {
         height: 64px;
         border-radius: 50%;
         background: var(--tui-yellow);
-        border: 4px solid white;
+        color: var(--tui-ink, #1b1b2f);
+        border: 4px solid var(--tui-ink, #1b1b2f);
         font-weight: 800;
         overflow: hidden;
       }

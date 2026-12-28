@@ -20,18 +20,18 @@ export const toyReset = css`
 `;
 
 export const colorMap: Record<string, { bg: string; fg: string; rim: string }> = {
-  red: { bg: "var(--tui-red)", fg: "var(--tui-on-deep)", rim: "#8e1c1c" },
-  pink: { bg: "var(--tui-pink)", fg: "var(--tui-on-deep)", rim: "#880e4f" },
-  orange: { bg: "var(--tui-orange)", fg: "var(--tui-on-bright)", rim: "#e65100" },
-  yellow: { bg: "var(--tui-yellow)", fg: "var(--tui-on-bright)", rim: "#f57f17" },
-  lime: { bg: "var(--tui-lime)", fg: "var(--tui-on-bright)", rim: "#558b2f" },
-  green: { bg: "var(--tui-green)", fg: "var(--tui-on-deep)", rim: "#1b5e20" },
-  teal: { bg: "var(--tui-teal)", fg: "var(--tui-on-deep)", rim: "#004d40" },
-  sky: { bg: "var(--tui-sky)", fg: "var(--tui-on-deep)", rim: "#01579b" },
-  blue: { bg: "var(--tui-blue)", fg: "var(--tui-on-deep)", rim: "#0d47a1" },
-  purple: { bg: "var(--tui-purple)", fg: "var(--tui-on-deep)", rim: "#4a148c" },
-  cream: { bg: "var(--tui-cream)", fg: "var(--tui-ink)", rim: "#d7c7a1" },
-  white: { bg: "var(--tui-plastic)", fg: "var(--tui-ink)", rim: "#c5d0ea" },
+  red: { bg: "var(--tui-red)", fg: "var(--tui-on-deep)", rim: "#1b1b2f" },
+  pink: { bg: "var(--tui-pink)", fg: "var(--tui-on-deep)", rim: "#1b1b2f" },
+  orange: { bg: "var(--tui-orange)", fg: "var(--tui-on-deep)", rim: "#1b1b2f" },
+  yellow: { bg: "var(--tui-yellow)", fg: "var(--tui-on-bright)", rim: "#1b1b2f" },
+  lime: { bg: "var(--tui-lime)", fg: "var(--tui-on-bright)", rim: "#1b1b2f" },
+  green: { bg: "var(--tui-green)", fg: "var(--tui-on-deep)", rim: "#1b1b2f" },
+  teal: { bg: "var(--tui-teal)", fg: "var(--tui-on-deep)", rim: "#1b1b2f" },
+  sky: { bg: "var(--tui-sky)", fg: "var(--tui-on-deep)", rim: "#1b1b2f" },
+  blue: { bg: "var(--tui-blue)", fg: "var(--tui-on-deep)", rim: "#1b1b2f" },
+  purple: { bg: "var(--tui-purple)", fg: "var(--tui-on-deep)", rim: "#1b1b2f" },
+  cream: { bg: "var(--tui-cream)", fg: "var(--tui-ink)", rim: "#1b1b2f" },
+  white: { bg: "var(--tui-plastic)", fg: "var(--tui-ink)", rim: "#1b1b2f" },
 };
 
 export function prefersReducedMotion(): boolean {

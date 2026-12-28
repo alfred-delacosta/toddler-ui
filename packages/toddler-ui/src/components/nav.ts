@@ -168,7 +168,7 @@ export class TuiPagination extends LitElement {
         min-width: 52px;
         min-height: 52px;
         border-radius: 16px;
-        border: 4px solid white;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         background: var(--tui-sky);
         color: white;
         font-weight: 800;
@@ -217,7 +217,8 @@ export class TuiStepper extends LitElement {
         display: grid;
         place-items: center;
         background: var(--tui-cream);
-        border: 4px solid white;
+        color: var(--tui-ink, #1b1b2f);
+        border: 4px solid var(--tui-ink, #1b1b2f);
         font-weight: 800;
       }
       span[data-on="true"] {

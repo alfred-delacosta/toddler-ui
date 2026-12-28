@@ -10,7 +10,7 @@ export class TuiAlert extends LitElement {
         display: block;
         padding: 16px;
         border-radius: 24px;
-        border: 4px solid white;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         font-weight: 800;
         background: var(--bg, #fff3c4);
         color: var(--tui-ink);
@@ -78,7 +78,7 @@ export class TuiDialog extends LitElement {
     toyReset,
     css`
       dialog {
-        border: 6px solid white;
+        border: 6px solid var(--tui-ink, #1b1b2f);
         border-radius: 32px;
         padding: 20px;
         width: min(520px, calc(100% - 24px));
@@ -140,7 +140,7 @@ export class TuiProgress extends LitElement {
       }
       .fill {
         height: 100%;
-        background: linear-gradient(90deg, var(--tui-lime), var(--tui-sky));
+        background: linear-gradient(90deg, var(--tui-green), var(--tui-sky));
       }
     `,
   ];
@@ -164,7 +164,7 @@ export class TuiSpinner extends LitElement {
         width: 48px;
         height: 48px;
         border-radius: 50%;
-        border: 8px solid white;
+        border: 8px solid var(--tui-ink, #1b1b2f);
         border-top-color: var(--tui-pink);
         animation: spin 0.8s linear infinite;
       }
@@ -189,6 +189,7 @@ export class TuiSkeleton extends LitElement {
         display: block;
         height: 28px;
         border-radius: 16px;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         background: linear-gradient(90deg, #fff, #ffe082, #fff);
         background-size: 200% 100%;
         animation: shine 1.2s linear infinite;
@@ -218,6 +219,7 @@ export class TuiEmpty extends LitElement {
         text-align: center;
         padding: 24px;
         background: white;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         border-radius: 28px;
       }
     `,
@@ -244,8 +246,9 @@ export class TuiToggle extends LitElement {
         min-height: var(--tui-control, 60px);
         min-width: var(--tui-control, 60px);
         border-radius: 22px;
-        border: 4px solid white;
+        border: 4px solid var(--tui-ink, #1b1b2f);
         background: var(--tui-cream);
+        color: var(--tui-ink, #1b1b2f);
         font: 800 1.2rem var(--tui-font);
         cursor: pointer;
       }

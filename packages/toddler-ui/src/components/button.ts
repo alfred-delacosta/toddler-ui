@@ -31,7 +31,7 @@ export class TuiButton extends LitElement {
       button,
       a {
         appearance: none;
-        border: 4px solid rgba(255, 255, 255, 0.85);
+        border: 4px solid var(--tui-ink, #1b1b2f);
         min-height: var(--tui-control, 60px);
         min-width: var(--tui-control, 60px);
         padding: 10px 22px;
@@ -63,9 +63,9 @@ export class TuiButton extends LitElement {
       }
 
       button:disabled {
-        opacity: 0.55;
         cursor: not-allowed;
         transform: none;
+        box-shadow: none;
       }
 
       .label-toddler {
@@ -74,6 +74,13 @@ export class TuiButton extends LitElement {
         height: 1px;
         overflow: hidden;
         clip: rect(0 0 0 0);
+      }
+
+      .icon,
+      .tui-emoji {
+        font-size: 1.35em;
+        line-height: 1;
+        font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
       }
     `,
   ];
@@ -118,7 +125,7 @@ export class TuiButton extends LitElement {
     const hideLabel = this.iconOnly || (toddler && Boolean(this.icon));
     const accessible = this.label || undefined;
     const content = html`
-      ${this.icon ? html`<span>${unsafeHTML(iconSvg(this.icon as IconName))}</span>` : null}
+      ${this.icon ? html`<span class="icon">${unsafeHTML(iconSvg(this.icon as IconName))}</span>` : null}
       <span class=${hideLabel ? "label-toddler" : ""}><slot></slot></span>
     `;
 
