@@ -52,7 +52,61 @@ const cssOnlyGrid = `<div class="tui-grid">
   <div style="grid-column: span 2">Spans 2 columns</div>
 </div>`;
 
-const nav = `
+type NavLink = { path: string; label: string; icon: string; color: string };
+
+const learnLinks: NavLink[] = [
+  { path: "/", label: "Home", icon: "home", color: "sky" },
+  { path: "/components", label: "Components", icon: "star", color: "yellow" },
+  { path: "/grid", label: "Grid", icon: "calendar", color: "teal" },
+  { path: "/install", label: "Install", icon: "settings", color: "lime" },
+];
+
+const exampleLinks: NavLink[] = [
+  { path: "/examples/portfolio", label: "Portfolio", icon: "user", color: "pink" },
+  { path: "/examples/weather", label: "Weather", icon: "cloud", color: "sky" },
+  { path: "/examples/concerts", label: "Concerts", icon: "music", color: "purple" },
+  { path: "/examples/landing", label: "Landing", icon: "play", color: "orange" },
+  { path: "/examples/tasks", label: "Tasks", icon: "check", color: "green" },
+  { path: "/examples/shop", label: "Shop", icon: "cart", color: "red" },
+];
+
+function isCurrent(link: NavLink, path: string): boolean {
+  if (link.path === "/") return path === "/";
+  return path === link.path || path.startsWith(`${link.path}/`);
+}
+
+function navLinks(links: NavLink[], path: string): string {
+  return links
+    .map(
+      (link) =>
+        `<tui-button href="#${link.path}" icon="${link.icon}" color="${link.color}" block${isCurrent(link, path) ? " current" : ""}>${link.label}</tui-button>`,
+    )
+    .join("");
+}
+
+function drawer(path: string): string {
+  return `
+  <tui-drawer>
+    <tui-stack>
+      <div class="drawer-head">
+        <tui-text variant="heading">Menu</tui-text>
+        <tui-button id="drawer-close" icon="close" icon-only label="Close menu" color="white"></tui-button>
+      </div>
+      <nav aria-label="Main menu">
+        <tui-stack>
+          <h2 class="drawer-label">Learn</h2>
+          ${navLinks(learnLinks, path)}
+          <tui-divider></tui-divider>
+          <h2 class="drawer-label">Examples</h2>
+          ${navLinks(exampleLinks, path)}
+        </tui-stack>
+      </nav>
+    </tui-stack>
+  </tui-drawer>
+`;
+}
+
+const header = `
   <tui-header>
     <tui-container>
       <tui-app-bar heading="Toddler UI">
@@ -64,20 +118,6 @@ const nav = `
       </tui-app-bar>
     </tui-container>
   </tui-header>
-  <tui-drawer>
-    <tui-stack>
-      <a href="#/">Home</a>
-      <a href="#/components">Components</a>
-      <a href="#/grid">Grid</a>
-      <a href="#/install">Install</a>
-      <a href="#/examples/portfolio">Portfolio</a>
-      <a href="#/examples/weather">Weather</a>
-      <a href="#/examples/concerts">Concerts</a>
-      <a href="#/examples/landing">Landing</a>
-      <a href="#/examples/tasks">Tasks</a>
-      <a href="#/examples/shop">Shop</a>
-    </tui-stack>
-  </tui-drawer>
 `;
 
 const bottom = `
@@ -89,10 +129,11 @@ const bottom = `
   </tui-bottom-nav>
 `;
 
-function shell(title: string, body: string): string {
+function shell(path: string, title: string, body: string): string {
   return `
     <tui-page>
-      ${nav}
+      ${header}
+      ${drawer(path)}
       <tui-main>
         <tui-container>
           <tui-text variant="title">${title}</tui-text>
@@ -105,9 +146,10 @@ function shell(title: string, body: string): string {
   `;
 }
 
-const pages: Record<string, () => string> = {
-  "/": () =>
+const pages: Record<string, (path: string) => string> = {
+  "/": (path) =>
     shell(
+      path,
       "Toddler UI",
       `
       <tui-stack>
@@ -123,8 +165,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/components": () =>
+  "/components": (path) =>
     shell(
+      path,
       "Kitchen sink",
       `
       <tui-stack>
@@ -162,8 +205,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/grid": () =>
+  "/grid": (path) =>
     shell(
+      path,
       "Grid",
       `
       <tui-stack>
@@ -198,8 +242,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/install": () =>
+  "/install": (path) =>
     shell(
+      path,
       "Install",
       `
       <tui-stack>
@@ -218,8 +263,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/examples/portfolio": () =>
+  "/examples/portfolio": (path) =>
     shell(
+      path,
       "Sunny Portfolio",
       `
       <tui-grid>
@@ -229,8 +275,9 @@ const pages: Record<string, () => string> = {
       </tui-grid>
     `,
     ),
-  "/examples/weather": () =>
+  "/examples/weather": (path) =>
     shell(
+      path,
       "Weather",
       `
       <form id="weather-form">
@@ -242,8 +289,9 @@ const pages: Record<string, () => string> = {
       </form>
     `,
     ),
-  "/examples/concerts": () =>
+  "/examples/concerts": (path) =>
     shell(
+      path,
       "Concerts",
       `
       <tui-stack>
@@ -253,8 +301,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/examples/landing": () =>
+  "/examples/landing": (path) =>
     shell(
+      path,
       "Playroom Apps",
       `
       <tui-stack>
@@ -263,8 +312,9 @@ const pages: Record<string, () => string> = {
       </tui-stack>
     `,
     ),
-  "/examples/tasks": () =>
+  "/examples/tasks": (path) =>
     shell(
+      path,
       "Tasks",
       `
       <form id="task-form">
@@ -278,8 +328,9 @@ const pages: Record<string, () => string> = {
       </form>
     `,
     ),
-  "/examples/shop": () =>
+  "/examples/shop": (path) =>
     shell(
+      path,
       "Toy Shop",
       `
       <tui-grid>
@@ -294,7 +345,7 @@ const pages: Record<string, () => string> = {
 export function renderRoute(path: string): string {
   if (path.startsWith("/install/") || path === "/install/all") {
     const slug = path.replace("/install/", "") || "all";
-    return shell("Install guide", `<div id="guide" data-guide="${slug}"><tui-spinner></tui-spinner></div>`);
+    return shell(path, "Install guide", `<div id="guide" data-guide="${slug}"><tui-spinner></tui-spinner></div>`);
   }
-  return (pages[path] ?? pages["/"])();
+  return path in pages ? pages[path](path) : pages["/"]("/");
 }
