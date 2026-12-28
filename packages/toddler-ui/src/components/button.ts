@@ -1,4 +1,4 @@
-import { LitElement, css, html } from "lit";
+import { LitElement, css, html, nothing } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import { iconSvg, type IconName } from "../icons";
 import { colorMap, playTapSound, toyReset } from "../shared";
@@ -14,6 +14,7 @@ export class TuiButton extends LitElement {
     block: { type: Boolean, reflect: true },
     iconOnly: { type: Boolean, attribute: "icon-only", reflect: true },
     label: { type: String },
+    current: { type: Boolean, reflect: true },
   };
 
   static styles = [
@@ -57,9 +58,22 @@ export class TuiButton extends LitElement {
       }
 
       button:active,
-      a:active {
+      a:active,
+      :host([current]) button,
+      :host([current]) a {
         transform: translateY(5px);
         box-shadow: var(--tui-shadow-press, 0 2px 0 rgba(26, 35, 126, 0.28));
+      }
+
+      :host([current]) button,
+      :host([current]) a {
+        border-width: 6px;
+      }
+
+      :host([current]) .label {
+        text-decoration: underline;
+        text-decoration-thickness: 4px;
+        text-underline-offset: 6px;
       }
 
       button:disabled {
@@ -94,6 +108,7 @@ export class TuiButton extends LitElement {
   block = false;
   iconOnly = false;
   label = "";
+  current = false;
 
   constructor() {
     super();
@@ -106,6 +121,7 @@ export class TuiButton extends LitElement {
     this.block = false;
     this.iconOnly = false;
     this.label = "";
+    this.current = false;
   }
 
   private colors() {
@@ -126,13 +142,14 @@ export class TuiButton extends LitElement {
     const accessible = this.label || undefined;
     const content = html`
       ${this.icon ? html`<span class="icon">${unsafeHTML(iconSvg(this.icon as IconName))}</span>` : null}
-      <span class=${hideLabel ? "label-toddler" : ""}><slot></slot></span>
+      <span class=${hideLabel ? "label-toddler" : "label"}><slot></slot></span>
     `;
 
     const style = `--bg:${palette.bg};--fg:${palette.fg};`;
+    const current = this.current ? "page" : nothing;
 
     if (this.href) {
-      return html`<a href=${this.href} style=${style} aria-label=${accessible ?? ""}>${content}</a>`;
+      return html`<a href=${this.href} style=${style} aria-label=${accessible ?? ""} aria-current=${current}>${content}</a>`;
     }
 
     return html`
@@ -141,6 +158,7 @@ export class TuiButton extends LitElement {
         type=${this.type}
         ?disabled=${this.disabled}
         aria-label=${accessible ?? ""}
+        aria-current=${current}
         @click=${this.onPress}
       >
         ${content}
